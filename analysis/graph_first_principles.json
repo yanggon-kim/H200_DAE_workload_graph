@@ -1,0 +1,377 @@
+{
+  "h200_specs": {
+    "peak_bw_gbs": 4800,
+    "peak_fp32_tflops": 66.9,
+    "sm_count": 132,
+    "sm_clock_mhz": 1980,
+    "warps_per_sm_max": 64,
+    "max_threads_per_sm": 2048,
+    "hbm_latency_ns": 300,
+    "cache_line_bytes": 128,
+    "l2_cache_mb": 50,
+    "warp_schedulers_per_sm": 4
+  },
+  "ridge_point": 13.937500000000002,
+  "little_law": {
+    "outstanding_bytes_total": 1440000.0,
+    "warps_required_total": 11250.0,
+    "warps_per_sm_required": 85.22727272727273,
+    "headroom_ratio": 0.7509333333333332,
+    "max_bw_pct": 75.09333333333332,
+    "note": "max_warps(64) / warps_required(85.2) = 75.1% peak BW ceiling"
+  },
+  "dep_chain": {
+    "effective_warps_per_sm_required": 170.45454545454547,
+    "headroom_with_dep_chain": 0.3754666666666666,
+    "max_bw_pct_with_dep": 37.54666666666666
+  },
+  "sensitivity_analysis": {
+    "dram_latency_200ns": {
+      "outstanding_bytes_total": 960000.0000000001,
+      "warps_required_total": 7500.000000000001,
+      "warps_per_sm_required": 56.81818181818183,
+      "headroom_ratio": 1.0,
+      "max_bw_pct": 100.0,
+      "note": "max_warps(64) / warps_required(56.8) = 100.0% peak BW ceiling"
+    },
+    "dram_latency_300ns": {
+      "outstanding_bytes_total": 1440000.0,
+      "warps_required_total": 11250.0,
+      "warps_per_sm_required": 85.22727272727273,
+      "headroom_ratio": 0.7509333333333332,
+      "max_bw_pct": 75.09333333333332,
+      "note": "max_warps(64) / warps_required(85.2) = 75.1% peak BW ceiling"
+    },
+    "dram_latency_400ns": {
+      "outstanding_bytes_total": 1920000.0000000002,
+      "warps_required_total": 15000.000000000002,
+      "warps_per_sm_required": 113.63636363636365,
+      "headroom_ratio": 0.5631999999999999,
+      "max_bw_pct": 56.31999999999999,
+      "note": "max_warps(64) / warps_required(113.6) = 56.3% peak BW ceiling"
+    }
+  },
+  "algo_analysis": {
+    "pagerank": {
+      "web-Google": {
+        "num_nodes": 875713,
+        "num_edges": 5105039,
+        "bytes_moved": 85780440,
+        "flops": 11961504,
+        "arithmetic_intensity": 0.139443257693712,
+        "floor_ms": 0.017870925,
+        "actual_ms": 0.06376703977584838,
+        "eff_bw_gbs": 1345.215965827053,
+        "pct_peak_bw": 28.025332621396938,
+        "gap_ratio": 3.56820029046333,
+        "gap_decomposition": {
+          "floor_ms": 0.017870925,
+          "ll_time_ms": 0.02379828435724432,
+          "ll_deficit_ms": 0.005927359357244321,
+          "dep_other_ms": 0.03996875541860406,
+          "actual_ms": 0.06376703977584838,
+          "gap_ratio": 3.56820029046333
+        },
+        "dae_speedup_bw": 2.0
+      },
+      "wiki-Talk": {
+        "num_nodes": 2394385,
+        "num_edges": 5021410,
+        "bytes_moved": 127299708,
+        "flops": 14831590,
+        "arithmetic_intensity": 0.11650922247205783,
+        "floor_ms": 0.0265207725,
+        "actual_ms": 0.06782624006271362,
+        "eff_bw_gbs": 1876.8504325508225,
+        "pct_peak_bw": 39.10105067814214,
+        "gap_ratio": 2.5574760336530025,
+        "gap_decomposition": {
+          "floor_ms": 0.0265207725,
+          "ll_time_ms": 0.03531707985617898,
+          "ll_deficit_ms": 0.008796307356178982,
+          "dep_other_ms": 0.03250916020653464,
+          "actual_ms": 0.06782624006271362,
+          "gap_ratio": 2.5574760336530025
+        },
+        "dae_speedup_bw": 1.9204940028711612
+      },
+      "roadNet-CA": {
+        "num_nodes": 1965206,
+        "num_edges": 5533214,
+        "bytes_moved": 121424344,
+        "flops": 14996840,
+        "arithmetic_intensity": 0.12350768804647608,
+        "floor_ms": 0.025296738333333336,
+        "actual_ms": 0.06410399973392486,
+        "eff_bw_gbs": 1894.1773446897778,
+        "pct_peak_bw": 39.46202801437037,
+        "gap_ratio": 2.5340816230626646,
+        "gap_decomposition": {
+          "floor_ms": 0.025296738333333336,
+          "ll_time_ms": 0.033687062766335235,
+          "ll_deficit_ms": 0.0083903244330019,
+          "dep_other_ms": 0.030416936967589625,
+          "actual_ms": 0.06410399973392486,
+          "gap_ratio": 2.5340816230626646
+        },
+        "dae_speedup_bw": 1.9029263601451898
+      },
+      "soc-LiveJournal1": {
+        "num_nodes": 4847571,
+        "num_edges": 68475391,
+        "bytes_moved": 957436688,
+        "flops": 146645924,
+        "arithmetic_intensity": 0.15316513962539943,
+        "floor_ms": 0.19946597666666666,
+        "actual_ms": 0.453393440246582,
+        "eff_bw_gbs": 2111.7127047080558,
+        "pct_peak_bw": 43.99401468141782,
+        "gap_ratio": 2.2730364738055595,
+        "gap_decomposition": {
+          "floor_ms": 0.19946597666666666,
+          "ll_time_ms": 0.2656240811434659,
+          "ll_deficit_ms": 0.06615810447679926,
+          "dep_other_ms": 0.1877693591031161,
+          "actual_ms": 0.453393440246582,
+          "gap_ratio": 2.2730364738055595
+        },
+        "dae_speedup_bw": 1.7068988560630547
+      },
+      "com-Orkut": {
+        "num_nodes": 3072441,
+        "num_edges": 234370166,
+        "bytes_moved": 2898470348,
+        "flops": 474885214,
+        "arithmetic_intensity": 0.16383994210176409,
+        "floor_ms": 0.6038479891666667,
+        "actual_ms": 1.6267929458618167,
+        "eff_bw_gbs": 1781.708210238454,
+        "pct_peak_bw": 37.11892104663446,
+        "gap_ratio": 2.6940438240207656,
+        "gap_decomposition": {
+          "floor_ms": 0.6038479891666667,
+          "ll_time_ms": 0.8041299571644178,
+          "ll_deficit_ms": 0.2002819679977511,
+          "dep_other_ms": 0.8226629886973988,
+          "actual_ms": 1.6267929458618167,
+          "gap_ratio": 2.6940438240207656
+        },
+        "dae_speedup_bw": 2.0
+      }
+    },
+    "bfs": {
+      "web-Google": {
+        "num_nodes": 875713,
+        "num_edges": 5105039,
+        "bytes_moved": 92786144,
+        "flops": 12837217,
+        "arithmetic_intensity": 0.1383527372362839,
+        "floor_ms": 0.019330446666666667,
+        "actual_ms": 0.08635453805327416,
+        "eff_bw_gbs": 1074.4790730367642,
+        "pct_peak_bw": 22.38498068826592,
+        "gap_ratio": 4.467281048512113,
+        "gap_decomposition": {
+          "floor_ms": 0.019330446666666667,
+          "ll_time_ms": 0.025741894531250004,
+          "ll_deficit_ms": 0.006411447864583336,
+          "dep_other_ms": 0.060612643522024154,
+          "actual_ms": 0.08635453805327416,
+          "gap_ratio": 4.467281048512113
+        },
+        "dae_speedup_bw": 2.0
+      },
+      "wiki-Talk": {
+        "num_nodes": 2394385,
+        "num_edges": 5021410,
+        "bytes_moved": 146454788,
+        "flops": 17225975,
+        "arithmetic_intensity": 0.11761974623868221,
+        "floor_ms": 0.030511414166666667,
+        "actual_ms": 0.5963906016200781,
+        "eff_bw_gbs": 245.5685713392527,
+        "pct_peak_bw": 5.116011902901098,
+        "gap_ratio": 19.546475242423448,
+        "gap_decomposition": {
+          "floor_ms": 0.030511414166666667,
+          "ll_time_ms": 0.04063132213245739,
+          "ll_deficit_ms": 0.010119907965790723,
+          "dep_other_ms": 0.5557592794876207,
+          "actual_ms": 0.5963906016200781,
+          "gap_ratio": 19.546475242423448
+        },
+        "dae_speedup_bw": 2.0
+      },
+      "roadNet-CA": {
+        "num_nodes": 1965206,
+        "num_edges": 5533214,
+        "bytes_moved": 137145992,
+        "flops": 16962046,
+        "arithmetic_intensity": 0.12367875832638259,
+        "floor_ms": 0.02857208166666667,
+        "actual_ms": 0.09201731192320585,
+        "eff_bw_gbs": 1490.4368442587936,
+        "pct_peak_bw": 31.050767588724863,
+        "gap_ratio": 3.2205323013113505,
+        "gap_decomposition": {
+          "floor_ms": 0.02857208166666667,
+          "ll_time_ms": 0.03804875932173296,
+          "ll_deficit_ms": 0.009476677655066292,
+          "dep_other_ms": 0.05396855260147289,
+          "actual_ms": 0.09201731192320585,
+          "gap_ratio": 3.2205323013113505
+        },
+        "dae_speedup_bw": 2.0
+      },
+      "soc-LiveJournal1": {
+        "num_nodes": 4847571,
+        "num_edges": 68475391,
+        "bytes_moved": 996217256,
+        "flops": 151493495,
+        "arithmetic_intensity": 0.1520687320838779,
+        "floor_ms": 0.20754526166666667,
+        "actual_ms": 0.4979939699172974,
+        "eff_bw_gbs": 2000.460479803487,
+        "pct_peak_bw": 41.67625999590598,
+        "gap_ratio": 2.3994475514315194,
+        "gap_decomposition": {
+          "floor_ms": 0.20754526166666667,
+          "ll_time_ms": 0.27638307217684666,
+          "ll_deficit_ms": 0.06883781051017998,
+          "dep_other_ms": 0.22161089774045073,
+          "actual_ms": 0.4979939699172974,
+          "gap_ratio": 2.3994475514315194
+        },
+        "dae_speedup_bw": 1.8018251479549756
+      },
+      "com-Orkut": {
+        "num_nodes": 3072441,
+        "num_edges": 234370166,
+        "bytes_moved": 2923049876,
+        "flops": 477957655,
+        "arithmetic_intensity": 0.16351334232245582,
+        "floor_ms": 0.6089687241666666,
+        "actual_ms": 1.6576350025832653,
+        "eff_bw_gbs": 1763.3857100294738,
+        "pct_peak_bw": 36.7372022922807,
+        "gap_ratio": 2.722036348995803,
+        "gap_decomposition": {
+          "floor_ms": 0.6089687241666666,
+          "ll_time_ms": 0.8109491177645597,
+          "ll_deficit_ms": 0.2019803935978931,
+          "dep_other_ms": 0.8466858848187057,
+          "actual_ms": 1.6576350025832653,
+          "gap_ratio": 2.722036348995803
+        },
+        "dae_speedup_bw": 2.0
+      }
+    },
+    "sssp": {
+      "web-Google": {
+        "num_nodes": 875713,
+        "num_edges": 5105039,
+        "bytes_moved": 102100780,
+        "flops": 10210078,
+        "arithmetic_intensity": 0.1,
+        "floor_ms": 0.021270995833333334,
+        "actual_ms": 0.23288992047309875,
+        "eff_bw_gbs": 438.4078958530698,
+        "pct_peak_bw": 9.133497830272287,
+        "gap_ratio": 10.948707916539659,
+        "gap_decomposition": {
+          "floor_ms": 0.021270995833333334,
+          "ll_time_ms": 0.028326077547940344,
+          "ll_deficit_ms": 0.00705508171460701,
+          "dep_other_ms": 0.20456384292515842,
+          "actual_ms": 0.23288992047309875,
+          "gap_ratio": 10.948707916539659
+        },
+        "dae_speedup_bw": 2.0
+      },
+      "wiki-Talk": {
+        "num_nodes": 2394385,
+        "num_edges": 5021410,
+        "bytes_moved": 100428200,
+        "flops": 10042820,
+        "arithmetic_intensity": 0.1,
+        "floor_ms": 0.020922541666666666,
+        "actual_ms": 0.23937664151191712,
+        "eff_bw_gbs": 419.5405172605377,
+        "pct_peak_bw": 8.740427442927869,
+        "gap_ratio": 11.441088053526821,
+        "gap_decomposition": {
+          "floor_ms": 0.020922541666666666,
+          "ll_time_ms": 0.027862049449573868,
+          "ll_deficit_ms": 0.006939507782907202,
+          "dep_other_ms": 0.21151459206234324,
+          "actual_ms": 0.23937664151191712,
+          "gap_ratio": 11.441088053526821
+        },
+        "dae_speedup_bw": 2.0
+      },
+      "roadNet-CA": {
+        "num_nodes": 1965206,
+        "num_edges": 5533214,
+        "bytes_moved": 110664280,
+        "flops": 11066428,
+        "arithmetic_intensity": 0.1,
+        "floor_ms": 0.023055058333333333,
+        "actual_ms": 0.18146864056587222,
+        "eff_bw_gbs": 609.8259162294733,
+        "pct_peak_bw": 12.704706588114027,
+        "gap_ratio": 7.871098738600989,
+        "gap_decomposition": {
+          "floor_ms": 0.023055058333333333,
+          "ll_time_ms": 0.030701871004971595,
+          "ll_deficit_ms": 0.007646812671638262,
+          "dep_other_ms": 0.15076676956090063,
+          "actual_ms": 0.18146864056587222,
+          "gap_ratio": 7.871098738600989
+        },
+        "dae_speedup_bw": 2.0
+      },
+      "soc-LiveJournal1": {
+        "num_nodes": 4847571,
+        "num_edges": 68475391,
+        "bytes_moved": 1369507820,
+        "flops": 136950782,
+        "arithmetic_intensity": 0.1,
+        "floor_ms": 0.28531412916666665,
+        "actual_ms": 2.208701772689819,
+        "eff_bw_gbs": 620.0510349263564,
+        "pct_peak_bw": 12.91772989429909,
+        "gap_ratio": 7.741298263569704,
+        "gap_decomposition": {
+          "floor_ms": 0.28531412916666665,
+          "ll_time_ms": 0.3799460171786222,
+          "ll_deficit_ms": 0.09463188801195555,
+          "dep_other_ms": 1.8287557555111966,
+          "actual_ms": 2.208701772689819,
+          "gap_ratio": 7.741298263569704
+        },
+        "dae_speedup_bw": 2.0
+      },
+      "com-Orkut": {
+        "num_nodes": 3072441,
+        "num_edges": 234370166,
+        "bytes_moved": 4687403320,
+        "flops": 468740332,
+        "arithmetic_intensity": 0.1,
+        "floor_ms": 0.9765423583333334,
+        "actual_ms": 8.255682411193849,
+        "eff_bw_gbs": 567.7790261946568,
+        "pct_peak_bw": 11.828729712388682,
+        "gap_ratio": 8.453993153234887,
+        "gap_decomposition": {
+          "floor_ms": 0.9765423583333334,
+          "ll_time_ms": 1.3004381547407673,
+          "ll_deficit_ms": 0.32389579640743393,
+          "dep_other_ms": 6.955244256453081,
+          "actual_ms": 8.255682411193849,
+          "gap_ratio": 8.453993153234887
+        },
+        "dae_speedup_bw": 2.0
+      }
+    }
+  }
+}
